@@ -19,21 +19,20 @@ $activeTitle = $activeTitle ?? 'index';
 
 <div class="layout">
 
-    <!-- Блок 1 -->
     <section class="b b1">
         <div class="badge x"><?= htmlspecialchars($x) ?></div>
         <div class="b1-right">
             <?php
             if ($menuBlock === 1) {
-                require __DIR__ . '/partials/menu.php';
+                include __DIR__ . '/partials/menu.php';
             } else {
-                render_paragraphs($text1);
+                renderParagraphs($text1);
             }
             ?>
         </div>
     </section>
 
-    <!-- Блок 2 -->
+
     <section class="b b2">
         <?php if ($activePage === 'world1'): ?>
             <ul>
@@ -42,11 +41,10 @@ $activeTitle = $activeTitle ?? 'index';
                 <?php endforeach; ?>
             </ul>
         <?php else: ?>
-            <?php render_paragraphs($text2); ?>
+            <?php renderParagraphs($text2); ?>
         <?php endif; ?>
     </section>
 
-    <!-- Блок 3 -->
     <section class="b b3">
         <?php if ($activePage === 'world2'): ?>
             <ol>
@@ -55,13 +53,12 @@ $activeTitle = $activeTitle ?? 'index';
                 <?php endforeach; ?>
             </ol>
         <?php else: ?>
-            <?php render_paragraphs($text3); ?>
+            <?php renderParagraphs($text3); ?>
         <?php endif; ?>
     </section>
 
-    <!-- Блок 4: меню + Play -->
     <section class="b b4">
-        <?php require __DIR__ . '/partials/menu.php'; ?>
+        <?php include __DIR__ . '/partials/menu.php'; ?>
 
         <div class="play-wrapper">
             <button id="play-btn" type="button">
@@ -70,7 +67,6 @@ $activeTitle = $activeTitle ?? 'index';
         </div>
     </section>
 
-    <!-- Блок 5 -->
     <section class="b b5">
         <?php if ($activePage === 'world3'): ?>
             <ul class="links">
@@ -78,30 +74,28 @@ $activeTitle = $activeTitle ?? 'index';
                     <li>
                         <a href="<?= htmlspecialchars($lnk['href']) ?>"
                            target="_blank" rel="noopener">
-                            <?= htmlspecialchars($lnk['label']) ?>
+                            <?= htmlspecialchars($lnk['label'] ?? 'Посилання') ?>
                         </a>
                     </li>
                 <?php endforeach; ?>
             </ul>
         <?php else: ?>
-            <?php render_paragraphs($text5); ?>
+            <?php renderParagraphs($text5); ?>
         <?php endif; ?>
     </section>
 
-    <!-- Блок 6: текст + таблиця подій -->
     <section class="b b6">
         <?php if ($activePage === 'world4'): ?>
             <img src="<?= htmlspecialchars($imageSrc) ?>"
                  alt="<?= htmlspecialchars($imageAlt) ?>"
                  width="500" loading="lazy">
         <?php else: ?>
-            <?php render_paragraphs($text6); ?>
+            <?php renderParagraphs($text6); ?>
         <?php endif; ?>
 
         <div id="events-table-container"></div>
     </section>
 
-    <!-- Блок 7 -->
     <section class="b b7">
         <?php if ($activePage === 'world5'): ?>
             <img src="<?= htmlspecialchars($imageSrc) ?>"
@@ -118,18 +112,16 @@ $activeTitle = $activeTitle ?? 'index';
                 <?php endforeach; ?>
             </map>
         <?php else: ?>
-            <div class="b7-left"><?php render_paragraphs($text7); ?></div>
+            <div class="b7-left"><?php renderParagraphs($text7); ?></div>
             <div class="badge y"><?= htmlspecialchars($y) ?></div>
         <?php endif; ?>
     </section>
 
 </div>
 
-<!-- Шар work з анімацією -->
 <div id="work-layer" class="work hidden">
     <div class="work-inner">
 
-        <!-- Controls: зліва кнопки, справа повідомлення -->
         <div class="work-controls">
             <div class="controls-buttons">
                 <button id="close-btn" type="button">
@@ -149,7 +141,6 @@ $activeTitle = $activeTitle ?? 'index';
             <div id="controls-messages" class="controls-messages"></div>
         </div>
 
-        <!-- Область anim -->
         <div id="anim" class="anim">
             <canvas id="anim-canvas"></canvas>
         </div>

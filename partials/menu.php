@@ -7,7 +7,7 @@
             ?>
             <li class="<?= $isActive ? 'active' : '' ?>">
                 <a href="<?= htmlspecialchars($item['href']) ?>">
-                    <?= htmlspecialchars($item['label']) ?>
+                    <?= htmlspecialchars($item['label']  ?? 'Посилання') ?>
                 </a>
             </li>
         <?php endforeach; ?>

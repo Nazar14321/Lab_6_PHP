@@ -1,3 +1,8 @@
+function nowTime() {
+    const d = new Date();
+    return d.toLocaleTimeString();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const playBtn   = document.getElementById("play-btn");
     const workLayer = document.getElementById("work-layer");
@@ -36,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const raw = localStorage.getItem("animEventsV9");
             events = raw ? JSON.parse(raw) : [];
         } catch (e) {
+            console.error("error: ",e)
             events = [];
         }
 
@@ -52,10 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem("animEventsV9", JSON.stringify(events));
     }
 
-    function nowTime() {
-        const d = new Date();
-        return d.toLocaleTimeString();
-    }
+
 
     function addMessage(text) {
         if (!msgBox) return;
@@ -93,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify(events),
             });
         } catch (e) {
+            console.error("error: ",e)
         }
     }
 
@@ -163,26 +167,24 @@ document.addEventListener("DOMContentLoaded", () => {
         x += dx;
         y += dy;
 
-        let bounced = false;
+  
 
         if (x + size >= canvas.width) {
             x = canvas.width - size;
             dx = -dx;
-            bounced = true;
             logEvent("hit-right", "дотик правої стінки");
         }
 
         if (y + size >= canvas.height) {
             y = canvas.height - size;
             dy = -dy;
-            bounced = true;
+
             logEvent("hit-bottom", "дотик нижньої стінки");
         }
 
         if (y <= 0 && dy < 0) {
             y = 0;
             dy = -dy;
-            bounced = true;
             logEvent("hit-top", "дотик верхньої стінки");
         }
 
@@ -218,6 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 serverEvents = await res.json();
             }
         } catch (e) {
+            console.error("error: ",e)
             serverEvents = [];
         }
 

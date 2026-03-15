@@ -1,0 +1,6 @@
+projectKey=lab2_3
+serverUrl=http://localhost:9000
+serverVersion=26.3.0.120487
+dashboardUrl=http://localhost:9000/dashboard?id=lab2_3
+ceTaskId=a2b04567-7dc5-4e2c-b02d-d45c1a1065a4
+ceTaskUrl=http://localhost:9000/api/ce/task?id=a2b04567-7dc5-4e2c-b02d-d45c1a1065a4
